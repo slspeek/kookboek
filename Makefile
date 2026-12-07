@@ -20,7 +20,7 @@ default: clean print
 
 install_deps:
 	sudo apt update
-	sudo apt install -y aspell aspell-nl pipx tex-fmt
+	sudo apt install -y aspell aspell-nl pipx
 	pipx install pdfx
 
 tex-fmt:
@@ -42,13 +42,13 @@ spellcheck-non-interactive:
 linkcheck: print
 	$(LINKCHECK_CMD)
 
-print: spellcheck-non-interactive tex-fmt-check
+print: spellcheck-non-interactive
 	mkdir -p $(TARGET)
     # Needs to run 3 times to get the pagenumbers in table content right
     # https://tex.stackexchange.com/questions/115921/wrong-numeration-in-toc-longer-then-one-page
 	$(RUN_LATEX); $(RUN_LATEX); $(RUN_LATEX)
 
-viewpdf: spellcheck-non-interactive tex-fmt-check
+viewpdf: spellcheck-non-interactive
 	mkdir -p $(TARGET)
 	$(RUN_LATEX)
 	open $(TARGET)/$(MAINNAME).pdf
